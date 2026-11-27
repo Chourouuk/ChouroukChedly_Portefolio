@@ -1,0 +1,114 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+:root {
+  color-scheme: dark;
+}
+
+html {
+  background: #080b12;
+  overflow-x: clip;
+  -webkit-text-size-adjust: 100%;
+}
+html.lenis, html.lenis body { height: auto; }
+.lenis.lenis-smooth { scroll-behavior: auto !important; }
+
+body {
+  @apply bg-ink text-snow font-sans antialiased;
+  overflow-x: hidden;
+  text-rendering: optimizeLegibility;
+}
+
+::selection { background: rgba(0, 229, 255, 0.25); color: #fff; }
+
+:focus-visible {
+  outline: 2px solid #00e5ff;
+  outline-offset: 3px;
+  border-radius: 6px;
+}
+
+@layer components {
+  .container-site { @apply mx-auto w-full max-w-site px-5 sm:px-8; }
+  .eyebrow {
+    @apply font-mono text-[11px] uppercase tracking-[0.28em] text-cyan;
+  }
+  .h-section {
+    @apply font-display font-semibold tracking-[-0.03em] text-snow;
+    font-size: clamp(2rem, 4.6vw, 3.6rem);
+    line-height: 1.04;
+  }
+  .glass {
+    background: linear-gradient(180deg, rgba(20, 30, 52, 0.55), rgba(13, 20, 36, 0.35));
+    border: 1px solid rgba(245, 247, 250, 0.08);
+    backdrop-filter: blur(14px);
+    -webkit-backdrop-filter: blur(14px);
+  }
+  .hairline { border-color: rgba(245, 247, 250, 0.08); }
+  .btn {
+    @apply relative inline-flex items-center gap-2.5 rounded-full px-6 py-3.5 text-sm font-medium transition duration-300;
+  }
+  .btn-primary {
+    @apply btn text-ink;
+    background: linear-gradient(120deg, #00e5ff 0%, #6fb2ff 55%, #8067ff 100%);
+    box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.4), 0 10px 40px -10px rgba(0, 229, 255, 0.55);
+  }
+  .btn-primary:hover { transform: translateY(-2px); box-shadow: 0 0 0 1px rgba(0, 229, 255, 0.6), 0 16px 50px -10px rgba(0, 229, 255, 0.7); }
+  .btn-ghost {
+    @apply btn text-snow;
+    border: 1px solid rgba(245, 247, 250, 0.16);
+    background: rgba(13, 20, 36, 0.4);
+  }
+  .btn-ghost:hover { border-color: rgba(0, 229, 255, 0.55); color: #fff; transform: translateY(-2px); }
+  .chip {
+    @apply inline-flex items-center rounded-full border px-3 py-1 font-mono text-[11px] tracking-wide text-snow/80;
+    border-color: rgba(245, 247, 250, 0.12);
+    background: rgba(13, 20, 36, 0.6);
+  }
+  .text-gradient {
+    background: linear-gradient(100deg, #f5f7fa 0%, #bdefff 40%, #00e5ff 70%, #8067ff 100%);
+    -webkit-background-clip: text;
+    background-clip: text;
+    color: transparent;
+  }
+}
+
+/* subtle grid backdrop */
+.grid-bg {
+  background-image:
+    linear-gradient(rgba(71, 123, 255, 0.06) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(71, 123, 255, 0.06) 1px, transparent 1px);
+  background-size: 64px 64px;
+  mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+  -webkit-mask-image: radial-gradient(ellipse at center, black 30%, transparent 75%);
+}
+
+.noise::after {
+  content: '';
+  position: fixed;
+  inset: 0;
+  pointer-events: none;
+  z-index: 60;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+@keyframes pulse-dot {
+  0%, 100% { box-shadow: 0 0 0 0 rgba(0, 229, 255, 0.6); }
+  50% { box-shadow: 0 0 0 7px rgba(0, 229, 255, 0); }
+}
+.pulse-dot { animation: pulse-dot 2.2s ease-in-out infinite; }
+
+@keyframes dash { to { stroke-dashoffset: -40; } }
+.flow-line { stroke-dasharray: 4 6; animation: dash 1.6s linear infinite; }
+
+@keyframes blink { 50% { opacity: 0; } }
+.caret { animation: blink 1s steps(1) infinite; }
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.001ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.001ms !important;
+  }
+}
