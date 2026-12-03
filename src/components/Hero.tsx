@@ -152,14 +152,14 @@ export default function Hero({ ready }: { ready: boolean }) {
       <motion.div className="absolute inset-x-0 bottom-0 z-10 hidden border-t hairline md:block" initial={{ opacity: 0 }} animate={{ opacity: ready ? 1 : 0 }} transition={{ duration: 1, delay: d + 1.5 }}>
         <div className="container-site grid grid-cols-4 divide-x divide-white/[0.06] font-mono text-[11px]">
           {[
-            ['FOCUS', 'SOC · Cloud · DevSecOps'],
+            ['FOCUS', 'Cybersecurity · Pentest\nNetwork Security · SOC\nCloud · DevSecOps'],
             ['PROJECTS', '5 case studies · 1 in production'],
             ['EXPERIENCE', 'Internship · Insimplo SARL'],
             ['AVAILABLE', 'From Feb 2027 · 4–6 months'],
           ].map(([k, v]) => (
             <div key={k} className="px-5 py-4 first:pl-0">
               <div className="text-mute/70 tracking-[0.2em]">{k}</div>
-              <div className="mt-1 text-snow/85">{v}</div>
+              <div className="mt-1 whitespace-pre-line text-snow/85">{v}</div>
             </div>
           ))}
         </div>
