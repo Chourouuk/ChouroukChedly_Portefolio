@@ -16,22 +16,22 @@ function LevelDots({ level, color }: { level: Level; color: string }) {
   )
 }
 
-const W = 660
-const H = 620
-const orbits = [
-  { rx: 118, tilt: -16, speed: 0.1 },
-  { rx: 180, tilt: 12, speed: -0.07 },
-  { rx: 240, tilt: -8, speed: 0.055 },
-  { rx: 298, tilt: 18, speed: -0.04 },
-]
-const RY = 0.62
+const W = 680
+const H = 520
+const ORBIT_CHIPS = 5 // chips shown per orbit (the full list is in the panel)
+const orbits = skillCategories.map((_, i) => ({
+  rx: 112 + i * 42,
+  tilt: [-16, 12, -8, 18, -4, 10][i % 6],
+  speed: (i % 2 ? -1 : 1) * (0.11 - i * 0.012),
+}))
+const RY = 0.6
 
 function Universe({ active, setActive }: { active: string; setActive: (id: string) => void }) {
   const reduced = useReducedMotion()
   const chips = useMemo(
     () =>
       skillCategories.flatMap((c, ci) =>
-        c.skills.map((s, si) => ({ key: `${c.id}-${s.name}`, cat: c, skill: s, orbit: ci, a0: (si / c.skills.length) * Math.PI * 2 + ci * 0.7 })),
+        c.skills.slice(0, ORBIT_CHIPS).map((s, si) => ({ key: `${c.id}-${s.name}`, cat: c, skill: s, orbit: ci, a0: (si / ORBIT_CHIPS) * Math.PI * 2 + ci * 0.7 })),
       ),
     [],
   )
@@ -96,8 +96,8 @@ function Universe({ active, setActive }: { active: string; setActive: (id: strin
             />
           )
         })}
-        <circle r="90" fill="url(#core)" />
-        <circle r="34" fill="#0b1730" stroke="#00E5FF" strokeOpacity="0.6" />
+        <circle r="70" fill="url(#core)" />
+        <circle r="30" fill="#0b1730" stroke="#00E5FF" strokeOpacity="0.6" />
         <path d="M0 -18 L14 -12 V0 C14 9 8 15 0 19 C-8 15 -14 9 -14 0 V-12 Z" fill="none" stroke="#7CF3FF" strokeWidth="1.6" />
       </svg>
 
@@ -170,7 +170,7 @@ export default function Skills() {
           </div>
 
           <div className="lg:col-span-5">
-            <div role="tablist" aria-label="Skill categories" className="grid grid-cols-2 gap-2">
+            <div role="tablist" aria-label="Skill categories" className="grid grid-cols-2 gap-2 sm:grid-cols-3">
               {skillCategories.map((c) => (
                 <button
                   key={c.id}

@@ -102,6 +102,8 @@ body {
 @keyframes dash { to { stroke-dashoffset: -40; } }
 .flow-line { stroke-dasharray: 4 6; animation: dash 1.6s linear infinite; }
 
+@keyframes scan { 0% { top: -25%; } 50% { top: 100%; } 100% { top: -25%; } }
+
 @keyframes blink { 50% { opacity: 0; } }
 .caret { animation: blink 1s steps(1) infinite; }
 

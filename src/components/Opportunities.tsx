@@ -6,14 +6,14 @@ import { Icon, Reveal, ease } from './ui'
 
 const facts = [
   { icon: Icon.Clock, k: 'Duration', v: '4 – 6 months' },
-  { icon: Icon.Calendar, k: 'Availability', v: 'January / February 2027' },
+  { icon: Icon.Calendar, k: 'Availability', v: 'From February 2027' },
   { icon: Icon.Globe, k: 'Location', v: 'Tunisia or international' },
   { icon: Icon.Plane, k: 'Relocation', v: 'Open to relocation' },
 ]
 
 const why = [
   { t: 'Builder’s mindset', d: 'A software-engineering degree first, then security — I read code and architecture, not only scan results.' },
-  { t: 'Hands-on infrastructure', d: 'Segmented networks, DMZ, high availability and SIEM monitoring designed and tested end-to-end.' },
+  { t: 'Hands-on, end to end', d: 'A DevSecOps pipeline down to Kubernetes, an application in production on AWS, a SOC with Wazuh and Snort.' },
   { t: 'Ready to work abroad', d: `Professional experience from a DevSecOps internship, and four languages: ${languages.join(', ')}.` },
 ]
 

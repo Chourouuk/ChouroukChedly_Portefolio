@@ -78,6 +78,7 @@ export default function CaseStudy({ slug, onClose, onOpen }: { slug: string; onC
           <motion.p initial={{ opacity: 0 }} animate={{ opacity: 1 }} transition={{ delay: 0.4 }} className="font-mono text-[12px] tracking-[0.18em]" style={{ color: p.accent }}>
             {p.name.toUpperCase()} · {p.context.toUpperCase()}
             {p.period ? ` · ${p.period.toUpperCase()}` : ''}
+            {p.team ? ` · ${p.team.toUpperCase()}` : ''}
           </motion.p>
           <motion.h1 id="cs-title" initial={{ opacity: 0, y: 30 }} animate={{ opacity: 1, y: 0 }} transition={{ duration: 1, ease, delay: 0.45 }} className="mt-5 max-w-4xl font-display font-bold leading-[0.98] tracking-[-0.04em] text-snow" style={{ fontSize: 'clamp(2.4rem, 6.5vw, 5.4rem)' }}>
             {p.title}
@@ -99,6 +100,19 @@ export default function CaseStudy({ slug, onClose, onOpen }: { slug: string; onC
           <Block n="01" title="Project overview">
             <p className="text-[16px] leading-relaxed text-snow/85">{p.overview}</p>
           </Block>
+
+          {p.results && (
+            <Block n="★" title="Key results">
+              <div className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+                {p.results.map((r) => (
+                  <div key={r.label} className="rounded-2xl border border-white/[0.08] bg-navy/40 p-4">
+                    <div className="font-display text-2xl font-bold" style={{ color: p.accent }}>{r.value}</div>
+                    <div className="mt-1 text-[12.5px] leading-snug text-mute">{r.label}</div>
+                  </div>
+                ))}
+              </div>
+            </Block>
+          )}
 
           <Block n="02" title="Technologies used">
             <ul className="flex flex-wrap gap-2">

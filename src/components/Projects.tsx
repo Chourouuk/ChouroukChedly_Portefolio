@@ -70,8 +70,20 @@ function ProjectCard({ p, i, onOpen }: { p: Project; i: number; onOpen: (slug: s
         <p className="mt-1 font-mono text-[12px]" style={{ color: p.accent }}>
           {p.name}
           {p.period ? ` · ${p.period}` : ''}
+          {p.team ? ` · ${p.team}` : ''}
         </p>
         <p className="mt-4 text-[15px] leading-relaxed text-mute">{p.tagline}</p>
+        {p.results && (
+          <dl className="mt-6 grid grid-cols-2 gap-2 sm:grid-cols-4 lg:grid-cols-2 xl:grid-cols-4">
+            {p.results.map((r) => (
+              <div key={r.label} className="rounded-xl border border-white/[0.07] bg-navy/40 px-3 py-2.5">
+                <dt className="sr-only">{r.label}</dt>
+                <dd className="font-display text-lg font-semibold" style={{ color: p.accent }}>{r.value}</dd>
+                <dd className="text-[11px] leading-snug text-mute">{r.label}</dd>
+              </div>
+            ))}
+          </dl>
+        )}
         <ul className="mt-6 flex flex-wrap gap-2">
           {p.highlights.map((h) => (
             <li key={h} className="chip">{h}</li>
@@ -112,7 +124,7 @@ export default function Projects({ onOpen }: { onOpen: (slug: string) => void })
           index="03"
           eyebrow="Featured projects"
           title={<span id="projects-title">Real infrastructure. <span className="text-mute">Real constraints.</span></span>}
-          intro="Three projects that show how I work: from designing a segmented data center to testing applications in a professional environment. Each one opens into a full case study."
+          intro="Five projects that show how I work — from a DevSecOps pipeline and an application in production on AWS to a SOC and a segmented data center. Each one opens into a full case study."
         />
         <div className="space-y-28 md:space-y-36">
           {projects.map((p, i) => (

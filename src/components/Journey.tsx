@@ -1,7 +1,7 @@
 import { useEffect, useRef } from 'react'
 import gsap from 'gsap'
 import { ScrollTrigger } from 'gsap/ScrollTrigger'
-import { certifications, timeline } from '../data/content'
+import { achievements, certifications, timeline } from '../data/content'
 import { Icon, Reveal, SectionHeader } from './ui'
 
 gsap.registerPlugin(ScrollTrigger)
@@ -61,12 +61,12 @@ export default function Journey() {
           <Reveal>
             <div className="mb-8 flex items-end justify-between gap-6">
               <div>
-                <span className="eyebrow">Certifications</span>
+                <span className="eyebrow">Certifications &amp; achievements</span>
                 <h3 className="mt-3 font-display text-3xl font-semibold text-snow md:text-4xl">Verified credentials</h3>
               </div>
             </div>
           </Reveal>
-          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
+          <div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">
             {certifications.map((c, i) => {
               const verifiable = c.url && !c.url.startsWith('#')
               const Card = verifiable ? 'a' : 'div'
@@ -96,6 +96,19 @@ export default function Journey() {
                 </Reveal>
               )
             })}
+            {achievements.map((a, i) => (
+              <Reveal key={a.label} i={certifications.length + i}>
+                <div className="relative h-full overflow-hidden rounded-3xl border border-violet/30 bg-gradient-to-b from-violet/[0.12] to-ink p-6">
+                  <div className="absolute -right-10 -top-10 h-32 w-32 rounded-full bg-violet/20 blur-2xl" />
+                  <svg width="38" height="38" viewBox="0 0 24 24" fill="none" stroke="#A592FF" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden className="relative">
+                    <path d="M8 21h8M12 17v4M7 4h10v5a5 5 0 0 1-10 0V4ZM7 6H4a3 3 0 0 0 3 4M17 6h3a3 3 0 0 1-3 4" />
+                  </svg>
+                  <div className="relative mt-6 font-display text-2xl font-bold tracking-tight text-snow">{a.value}</div>
+                  <div className="relative mt-1 text-[13px] text-mute">{a.label}</div>
+                  <div className="relative mt-5 font-mono text-[10.5px] tracking-[0.15em] text-violet">ACHIEVEMENT</div>
+                </div>
+              </Reveal>
+            ))}
           </div>
         </div>
       </div>
